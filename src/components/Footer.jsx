@@ -13,7 +13,7 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="w-full bg-[#2A2A2A] mt-auto">
+    <footer className={`w-full mt-auto ${isApp ? 'bg-[#FFF6E5]' : 'bg-[#2A2A2A]'}`}>
       {/* Main Footer - Hides if installed as App */}
       {!isApp && (
         <div className="border-t-4 border-[#9B111E] pt-12 pb-8 text-white">
@@ -71,20 +71,20 @@ export default function Footer() {
         </div>
       )}
 
-      {/* UT Arts Branding - ALWAYS VISIBLE - Integrated into dark theme */}
-      <div className="w-full border-t border-gray-700/50 py-4 pb-24 md:pb-4">
-        <span className="flex items-center justify-center gap-2 text-sm text-gray-400">
+      {/* UT Arts Branding - ALWAYS VISIBLE */}
+      <div className={`w-full py-4 pb-24 md:pb-4 ${isApp ? 'border-t border-[#E6D5BC]' : 'border-t border-gray-700/50'}`}>
+        <span className={`flex items-center justify-center gap-2 text-sm ${isApp ? 'text-gray-500' : 'text-gray-400'}`}>
           Designed & Developed by
           <a 
             href="https://www.utarts.in" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="font-bold text-[#D4AF37] hover:text-white transition-colors flex items-center gap-1.5"
+            className={`font-bold transition-colors flex items-center gap-1.5 ${isApp ? 'text-[#9B111E] hover:text-[#7A0C16]' : 'text-[#D4AF37] hover:text-white'}`}
           >
             <img 
               src="https://tzaxthrqwfgbrcqmtuec.supabase.co/storage/v1/object/public/images/UTArt_Logo.webp" 
               alt="UT Arts Logo" 
-              className="h-5 w-5 rounded-full object-cover border border-[#D4AF37]/50"
+              className={`h-5 w-5 rounded-full object-cover border ${isApp ? 'border-[#E6D5BC]' : 'border-[#D4AF37]/50'}`}
             />
             UT Arts
             <ExternalLink size={10} />
