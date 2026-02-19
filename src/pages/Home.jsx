@@ -63,23 +63,27 @@ export default function Home() {
           {HERO_IMAGES.map((img, i) => (
             <div key={i} className="absolute inset-0 transition-opacity duration-1000" style={{ opacity: heroIdx === i ? 1 : 0 }}>
               <img src={img.url} alt={img.alt} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 hero-overlay" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#9B111E]/60 to-transparent" />
+              
+              {/* Refined Gradients: Only Bottom and Left */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent md:via-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#9B111E]/80 via-[#9B111E]/10 to-transparent w-[85%] md:w-[60%]" />
             </div>
           ))}
-          <div className="absolute inset-0 flex items-center px-6 md:px-12">
+          
+          {/* Text Container: Bottom-left on mobile, Center-left on desktop */}
+          <div className="absolute inset-0 flex flex-col justify-end p-4 pb-10 md:justify-center md:px-12 md:pb-0">
             <div className="max-w-lg fade-in-up">
-              <p className="text-[#D4AF37] text-sm md:text-base font-semibold tracking-[0.2em] uppercase mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+              <p className="text-[#D4AF37] text-sm md:text-base font-semibold tracking-[0.2em] uppercase mb-1 md:mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
                 Amethi, Uttar Pradesh
               </p>
               <h1 className="text-white font-bold leading-tight mb-2 text-3xl md:text-5xl lg:text-6xl" style={{ fontFamily: 'Playfair Display, serif' }}>
                 {t('usp')}
               </h1>
-              <p className="text-white/90 text-xs md:text-base mb-6 max-w-sm">{t('usp_sub')}</p>
+              <p className="text-white/90 text-xs md:text-base mb-4 md:mb-6 max-w-sm leading-relaxed">{t('usp_sub')}</p>
               <div className="flex gap-3">
                 <button
                   onClick={() => navigate('/products')}
-                  className="btn-brand-secondary bg-[#D4AF37] border-[#D4AF37] text-[#2A2A2A] hover:bg-[#B8962E] hover:border-[#B8962E] transition-colors"
+                  className="btn-brand-secondary bg-[#D4AF37] border-[#D4AF37] text-[#2A2A2A] hover:bg-[#B8962E] hover:border-[#B8962E] transition-colors shadow-lg"
                   data-testid="hero-shop-btn"
                 >
                   {t('shopNow')}
@@ -87,10 +91,11 @@ export default function Home() {
               </div>
             </div>
           </div>
-          {/* Slide indicators */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+          
+          {/* Slide indicators - Aligned left */}
+          <div className="absolute bottom-3 left-4 md:left-12 flex gap-1.5">
             {HERO_IMAGES.map((_, i) => (
-              <button key={i} onClick={() => setHeroIdx(i)} className={`w-2 h-2 rounded-full transition-all ${heroIdx === i ? 'bg-[#D4AF37] w-6' : 'bg-white/60'}`} />
+              <button key={i} onClick={() => setHeroIdx(i)} className={`h-1.5 rounded-full transition-all ${heroIdx === i ? 'bg-[#D4AF37] w-6' : 'bg-white/50 w-2 hover:bg-white/80'}`} />
             ))}
           </div>
         </div>
@@ -218,7 +223,7 @@ export default function Home() {
             <div className="md:w-1/2 flex justify-center md:justify-end w-full">
               <div className="relative w-full max-w-sm aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#D4AF37] shadow-2xl shadow-black/50">
                 <img 
-                  src="https://images.pexels.com/photos/35746481/pexels-photo-35746481.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                  src="images/gifts.webp" 
                   alt="Luxury Gift Box" 
                   className="w-full h-full object-cover"
                 />

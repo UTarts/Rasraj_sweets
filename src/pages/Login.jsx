@@ -112,12 +112,7 @@ export default function Login() {
               <button type="submit" disabled={loading} className="w-full btn-brand-primary py-3 font-semibold flex items-center justify-center gap-2" data-testid="login-submit">
                 {loading ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing in...</> : t('login')}
               </button>
-              <div className="text-center text-xs text-gray-400">or</div>
-              <div className="text-xs text-center text-gray-500 bg-[#F5E6D3] rounded-lg p-2">
-                <p className="font-semibold text-gray-600 mb-1">Demo Credentials:</p>
-                <p>Admin: admin@rasraj.com / admin123</p>
-                <p>Delivery: delivery@rasraj.com / delivery123</p>
-              </div>
+
             </form>
           )}
 

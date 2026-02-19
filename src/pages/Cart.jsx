@@ -68,8 +68,13 @@ export default function Cart() {
               const name = lang === 'hi' && item.product_name_hi ? item.product_name_hi : item.product_name;
               return (
                 <div key={`${item.product_id}-${item.weight}`} className="bg-white rounded-xl p-4 border border-[#E6D5BC] flex gap-4" data-testid={`cart-item-${item.product_id}`}>
-                  <div className="w-20 h-20 rounded-lg overflow-hidden bg-[#F5E6D3] shrink-0">
-                    <img src={item.image} alt={name} className="w-full h-full object-cover" onError={(e) => { e.target.style.display='none'; }} />
+                  <div className="w-20 h-20 rounded-lg overflow-hidden border border-[#E6D5BC] bg-[#FFF6E5] shrink-0">
+                    <img 
+                      src={item.image || (item.images && item.images[0]) || '/rasraj_logo.jpg'} 
+                      alt={name} 
+                      className="w-full h-full object-cover" 
+                      onError={(e) => { e.target.src = '/rasraj_logo.jpg'; }} 
+                    />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h3 className="font-semibold text-[#2A2A2A] text-sm truncate">{name}</h3>
