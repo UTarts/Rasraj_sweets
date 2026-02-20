@@ -81,13 +81,13 @@ export default function Home() {
               </h1>
               <p className="text-white/90 text-xs md:text-base mb-4 md:mb-6 max-w-sm leading-relaxed">{t('usp_sub')}</p>
               <div className="flex gap-3">
-                <button
-                  onClick={() => navigate('/products')}
-                  className="btn-brand-secondary bg-[#D4AF37] border-[#D4AF37] text-[#2A2A2A] hover:bg-[#B8962E] hover:border-[#B8962E] transition-colors shadow-lg"
-                  data-testid="hero-shop-btn"
-                >
-                  {t('shopNow')}
-                </button>
+              <button
+                onClick={() => navigate('/products')}
+                className="btn-brand-secondary bg-[#D4AF37] border-[#D4AF37] !text-[#FFFF00] hover:!text-[#FF0000] hover:bg-[#B8962E] hover:border-[#B8962E] transition-colors shadow-lg"
+                data-testid="hero-shop-btn"
+              >
+                {t('shopNow')}
+              </button>
               </div>
             </div>
           </div>
